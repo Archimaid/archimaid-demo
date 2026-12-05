@@ -1,0 +1,24 @@
+{
+  "name": "archimaid-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small architecture repository connecting customer onboarding strategy to its implementation",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "validate": "archimaid repository validate .",
+    "validate:ci": "archimaid repository validate . --format github",
+    "build": "node scripts/build.mjs",
+    "render": "node scripts/build.mjs --render",
+    "test": "node --test test/*.test.mjs",
+    "check": "npm run validate && npm test && npm run build"
+  },
+  "devDependencies": {
+    "archimaid": "0.3.0",
+    "mermaid": "12.3.0",
+    "playwright": "1.65.0"
+  }
+}

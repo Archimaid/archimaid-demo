@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "model": ["model"],
+  "views": ["views"],
+  "properties": {
+    "owner": {
+      "type": "string",
+      "required": true,
+      "appliesTo": ["applicationComponent", "capability", "businessProcess"]
+    },
+    "domain": {
+      "type": "string",
+      "appliesTo": ["applicationComponent", "capability", "businessProcess"]
+    },
+    "lifecycle": {
+      "type": "string",
+      "required": true,
+      "enum": ["active", "retiring", "retired"],
+      "appliesTo": ["applicationComponent"]
+    },
+    "critical": {
+      "type": "boolean",
+      "appliesTo": ["applicationComponent"]
+    },
+    "annualCost": {
+      "type": "number",
+      "appliesTo": ["applicationComponent"]
+    }
+  }
+}

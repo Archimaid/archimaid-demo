@@ -1,0 +1,37 @@
+name: Architecture
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:ci
+      - run: npm test
+      - run: npm run build
+      - if: matrix.node == 22
+        run: npx --no-install playwright install --with-deps chromium
+      - if: matrix.node == 22
+        run: npm run render
+      - if: matrix.node == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-views
+          path: output/
+          if-no-files-found: error
