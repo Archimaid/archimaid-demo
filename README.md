@@ -22,7 +22,7 @@ npm run render
 
 Open the resulting `output/*.svg` files in a browser. Each build replaces the generated `output/` directory, which is ignored by Git; edit model and view sources, then rebuild.
 
-This demo installs the published `archimaid@0.3.1` package from npm. Its exact version and committed lockfile keep installations reproducible.
+This demo installs the published `archimaid@0.3.2` package from npm. Its exact version and committed lockfile keep installations reproducible.
 
 ## Explore the model
 
