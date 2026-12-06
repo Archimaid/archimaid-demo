@@ -1,12 +1,16 @@
 archimate-model-beta
   element stakeholder sales_director "Sales director"
   description sales_director "Accountable for Northstar's customer onboarding performance."
+  relationship association director_concern sales_director -> onboarding_delay label "Concerned with"
 
   element driver onboarding_delay "Slow customer onboarding"
   description onboarding_delay "Manual reconciliation across customer systems delays new accounts."
+  relationship influence delay_drives_goal onboarding_delay -> faster_onboarding
 
   element goal faster_onboarding "Onboard customers within one day"
   description faster_onboarding "The business goal for the customer onboarding improvement."
 
   element requirement single_record "One authoritative customer record"
   description single_record "Customer onboarding must use one authoritative customer identity."
+  relationship realization record_realizes_goal single_record -> faster_onboarding
+  relationship realization record_realizes_principle single_record -> single_source_of_truth

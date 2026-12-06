@@ -1,0 +1,14 @@
+archimate-model-beta
+  element applicationComponent webshop "Webshop"
+  description webshop "The customer-facing shop where orders are placed and confirmed."
+  property webshop owner "Digital Sales"
+  property webshop domain "Order Management"
+  property webshop lifecycle "active"
+  property webshop critical true
+  property webshop annualCost 30000
+  relationship composition webshop_exposes_api webshop -> order_api
+  relationship flow webshop_sends_orders webshop -> erp label "Confirmed orders"
+
+  element applicationInterface order_api "Order API"
+  description order_api "Accepts orders from the shop front end and partner channels."
+  relationship serving api_supports_ordering order_api -> handle_order

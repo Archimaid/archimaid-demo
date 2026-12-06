@@ -28,6 +28,6 @@ Generated `output/` files are derivatives and stay out of Git. The CI workflow p
 
 Pin direct dependency versions and commit `package-lock.json`. Review relevant Archimaid releases, then update the demo deliberately. Run a fresh `npm ci`, `npm run check` and `npm run render` before accepting a dependency change. Keep the supported Node.js matrix and installation instructions aligned.
 
-The demo uses the published `archimaid@0.3.0` package from npm. For an upgrade, choose a published version and use `npm install --save-dev --save-exact archimaid@<version>`, replacing `<version>` with that exact version number. Keep the regenerated lockfile and review dependency and model-output changes together.
+The demo pins its published Archimaid version in `package.json` and `package-lock.json`. For an upgrade, choose a published version and use `npm install --save-dev --save-exact archimaid@<version>`, replacing `<version>` with that exact version number. Keep the regenerated lockfile and review dependency and model-output changes together.
 
 Maintain the demo alongside releases that affect its commands, syntax or results. Keep the walkthrough's expected selections and paths accurate, and keep the default branch valid.

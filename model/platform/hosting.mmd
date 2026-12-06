@@ -1,0 +1,12 @@
+archimate-model-beta
+  element node cloud_platform "Cloud application platform"
+  description cloud_platform "The EU-hosted runtime platform behind the application hosting service."
+  relationship association platform_provides_hosting cloud_platform -> app_hosting label "Provides runtime"
+  relationship realization platform_meets_residency cloud_platform -> eu_data_residency
+
+  element technologyService app_hosting "Application hosting"
+  description app_hosting "Provides runtime hosting for CRM, the legacy register, ERP and the webshop."
+  relationship serving hosting_supports_crm app_hosting -> crm
+  relationship serving hosting_supports_legacy app_hosting -> legacy_crm
+  relationship serving hosting_supports_erp app_hosting -> erp
+  relationship serving hosting_supports_webshop app_hosting -> webshop

@@ -1,0 +1,8 @@
+archimate-view-beta
+  title: Order to cash
+  accTitle: From customer order to invoice across three domains
+  accDescr: Order handling uses customer records from CRM and triggers invoicing in Finance. The webshop sends confirmed orders to ERP, which provides billing. Each element is declared by the team that owns it.
+  include order_management, financial_management
+  include handle_order, ordering_service, order, invoice_customer, invoice
+  include webshop, order_api, customer_records, erp, billing_service
+  include messaging

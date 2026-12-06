@@ -13,6 +13,8 @@ import { loadArchiMateRepository } from "archimaid/repository";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dynamicView = "views/03-active-customer-applications.mmd";
+const crmFile = "model/customer-management/crm.mmd";
+const legacyCrmFile = "model/customer-management/legacy-crm.mmd";
 const loaded = await loadArchiMateRepository(root);
 
 function repository(result = loaded) {
@@ -31,19 +33,22 @@ async function editableCopy(t) {
   return directory;
 }
 
-test("the demo has four views spanning motivation, strategy and implementation", () => {
+test("the demo has five views spanning motivation, strategy and implementation", () => {
   const repo = repository();
-  assert.equal(repo.views.size, 4);
+  assert.equal(repo.views.size, 5);
   const types = new Set(repo.model.elements.map(({ type }) => type));
   for (const type of [
     "stakeholder",
     "driver",
     "goal",
     "requirement",
+    "principle",
+    "constraint",
     "capability",
     "courseOfAction",
     "resource",
     "businessProcess",
+    "businessObject",
     "applicationComponent",
     "technologyService",
   ]) {
@@ -69,7 +74,7 @@ test("the active customer query selects CRM and excludes the retiring and Financ
   assert.ok(!ids.includes("erp"));
 });
 
-test("hosting serves three applications and CRM has a declared path to the capability", () => {
+test("hosting serves four applications and CRM has a declared path to the capability", () => {
   const repo = repository();
   const hosting = traverseArchiMate(repo.index, "app_hosting", {
     direction: "outgoing",
@@ -81,6 +86,7 @@ test("hosting serves three applications and CRM has a declared path to the capab
     "crm",
     "erp",
     "legacy_crm",
+    "webshop",
   ]);
   const trace = traverseArchiMate(repo.index, "crm", {
     direction: "outgoing",
@@ -109,7 +115,7 @@ test("hosting serves three applications and CRM has a declared path to the capab
 
 test("a canonical label change updates every CRM view without changing its ID", async (t) => {
   const directory = await editableCopy(t);
-  const file = join(directory, "model/application.mmd");
+  const file = join(directory, crmFile);
   await writeFile(
     file,
     (await readFile(file, "utf8")).replace(
@@ -131,7 +137,7 @@ test("a canonical label change updates every CRM view without changing its ID", 
 
 test("changing lifecycle updates the dynamic view on reload", async (t) => {
   const directory = await editableCopy(t);
-  const file = join(directory, "model/application.mmd");
+  const file = join(directory, legacyCrmFile);
   await writeFile(
     file,
     (await readFile(file, "utf8")).replace(
@@ -147,7 +153,7 @@ test("changing lifecycle updates the dynamic view on reload", async (t) => {
 
 test("removing the required CRM owner produces an original-source diagnostic", async (t) => {
   const directory = await editableCopy(t);
-  const file = join(directory, "model/application.mmd");
+  const file = join(directory, crmFile);
   await writeFile(
     file,
     (await readFile(file, "utf8")).replace(
@@ -161,9 +167,37 @@ test("removing the required CRM owner produces an original-source diagnostic", a
     invalid.diagnostics.some(
       ({ severity, file, message, line }) =>
         severity === "error" &&
-        file === "model/application.mmd" &&
+        file === crmFile &&
         line === 2 &&
         message.includes("owner"),
     ),
+  );
+});
+
+test("each relationship is declared in the file that declares its source element", () => {
+  const repo = repository();
+  for (const { id, source } of repo.model.relationships) {
+    const sourceFile = repo.sources.elements.get(source)?.file;
+    assert.ok(sourceFile, `${source} must have a declaration`);
+    assert.equal(
+      repo.sources.relationships.get(id)?.file,
+      sourceFile,
+      `${id} belongs with its source element ${source}`,
+    );
+  }
+});
+
+test("the order-to-cash view combines elements owned by three domains and the platform", () => {
+  const repo = repository();
+  const view = repo.views.get("views/05-order-to-cash.mmd");
+  assert.ok(view, "the order-to-cash view must exist");
+  const folders = new Set(
+    view.model.elements.map(({ id }) =>
+      repo.sources.elements.get(id)?.file.split("/")[1],
+    ),
+  );
+  assert.deepEqual(
+    [...folders].sort(),
+    ["customer-management", "enterprise", "finance", "order-management", "platform"],
   );
 });

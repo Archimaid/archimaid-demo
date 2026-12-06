@@ -1,0 +1,11 @@
+archimate-model-beta
+  element businessProcess invoice_customer "Invoice customer"
+  description invoice_customer "Send the invoice for a delivered order and follow up on payment."
+  property invoice_customer owner "Finance Operations"
+  property invoice_customer domain "Finance"
+  relationship realization invoicing_realizes_capability invoice_customer -> financial_management
+  relationship access invoicing_reads_order invoice_customer -> order access read
+  relationship access invoicing_creates_invoice invoice_customer -> invoice access write
+
+  element businessObject invoice "Invoice"
+  description invoice "The amount a customer owes for a delivered order."

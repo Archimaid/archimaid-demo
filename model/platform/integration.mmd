@@ -1,0 +1,9 @@
+archimate-model-beta
+  element systemSoftware integration_platform "Integration platform"
+  description integration_platform "Routes messages between applications with retries and monitoring."
+  relationship realization integration_realizes_messaging integration_platform -> messaging
+
+  element technologyService messaging "Messaging"
+  description messaging "Delivers application messages reliably, such as confirmed orders sent to ERP."
+  relationship serving messaging_supports_webshop messaging -> webshop
+  relationship serving messaging_supports_erp messaging -> erp

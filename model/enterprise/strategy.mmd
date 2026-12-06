@@ -1,0 +1,24 @@
+archimate-model-beta
+  element capability customer_management "Customer management"
+  description customer_management "The ability to establish and maintain trusted customer relationships."
+  property customer_management owner "Commercial Operations"
+  property customer_management domain "Customer Management"
+
+  element capability order_management "Order management"
+  description order_management "The ability to accept, confirm and fulfil customer orders."
+  property order_management owner "Sales Operations"
+  property order_management domain "Order Management"
+
+  element capability financial_management "Financial management"
+  description financial_management "The ability to invoice customers and account for revenue."
+  property financial_management owner "Finance Operations"
+  property financial_management domain "Finance"
+
+  element courseOfAction consolidate_records "Consolidate customer records"
+  description consolidate_records "Strengthen customer management by consolidating customer records in CRM."
+  relationship association consolidation_pursues_goal consolidate_records -> faster_onboarding label "Pursues"
+  relationship association consolidation_develops_capability consolidate_records -> customer_management label "Develops"
+
+  element resource customer_information "Trusted customer information"
+  description customer_information "The strategic information resource used by the customer-management capability."
+  relationship assignment information_supports_capability customer_information -> customer_management
