@@ -1,6 +1,6 @@
 # Archimaid demo
 
-A small, runnable architecture repository for fictional company **Northstar**. Its 16 elements connect a customer-onboarding goal to strategy, business processes, applications and hosting. Canonical definitions live in `model/`; four views reuse them without copying elements.
+A small, runnable architecture repository for fictional company **Northstar**. Its 16 elements connect a customer-onboarding goal to strategy, business processes, applications and hosting. Canonical definitions live in `model/`; four views reuse them without copying elements. The views use the default automatic layout.
 
 This is an architecture repository you can adapt, separate from the [Archimaid engine](https://github.com/Archimaid/archimaid) and its regression fixtures.
 
@@ -22,7 +22,7 @@ npm run render
 
 Open the resulting `output/*.svg` files in a browser. Each build replaces the generated `output/` directory, which is ignored by Git; edit model and view sources, then rebuild.
 
-This demo installs the published `archimaid@0.3.0` package from npm. Its exact version and committed lockfile keep installations reproducible.
+This demo installs the published `archimaid@0.3.1` package from npm. Its exact version and committed lockfile keep installations reproducible.
 
 ## Explore the model
 
