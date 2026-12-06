@@ -13,11 +13,11 @@ npx --no-install archimaid repository search . --text customer --kind element --
 npx --no-install archimaid repository query . "type = applicationComponent and property.critical = true" --format json
 ```
 
-The critical-application query returns `crm` and `erp`. Property comparisons preserve their types: `true` is a boolean, while owner and lifecycle values are strings.
+The critical-application query returns `crm`, `erp` and `webshop`. Property comparisons preserve their types: `true` is a boolean, while owner and lifecycle values are strings.
 
 ## 2. Rename once, reuse everywhere
 
-In [model/application.mmd](../model/application.mmd), change only CRM's display name:
+In [model/customer-management/crm.mmd](../model/customer-management/crm.mmd), change only CRM's display name:
 
 ```text
 element applicationComponent crm "Customer Hub"
@@ -30,7 +30,7 @@ npm run validate
 npm run build
 ```
 
-The new label appears in the compiled onboarding, active-customer-applications and technology views. Relationships, properties and selections still refer to the same canonical ID. Restore the original label, `Customer Relationship Management`, before continuing.
+The new label appears in the compiled onboarding, active-customer-applications and hosting views. Relationships, properties and selections still refer to the same canonical ID. Restore the original label, `Customer Relationship Management`, before continuing.
 
 ## 3. Change dynamic membership
 
@@ -42,7 +42,7 @@ include query "type = applicationComponent and property.domain = 'Customer Manag
 
 Initially only CRM matches. `legacy_crm` belongs to the same domain but is retiring; ERP is active but belongs to Finance.
 
-Change this line in [model/application.mmd](../model/application.mmd):
+Change this line in [model/customer-management/legacy-crm.mmd](../model/customer-management/legacy-crm.mmd):
 
 ```text
 property legacy_crm lifecycle "active"
@@ -60,7 +60,7 @@ Limit the first traversal to outgoing serving relationships, one hop from hostin
 npx --no-install archimaid repository dependencies . app_hosting --direction outgoing --depth 1 --relationship-type serving --format json
 ```
 
-The result contains the root `app_hosting` and three applications: `crm`, `erp` and `legacy_crm`.
+The result contains the root `app_hosting` and four applications: `crm`, `erp`, `legacy_crm` and `webshop`. These serving relationships are declared by the platform team in [model/platform/hosting.mmd](../model/platform/hosting.mmd), next to the hosting service they start from.
 
 Allow all declared relationship types to trace CRM to the capability:
 
@@ -92,7 +92,7 @@ The affected-view IDs are `views/01-strategy.mmd` and `views/02-onboarding.mmd`:
 
 ## 6. See an actionable validation failure
 
-Temporarily remove this line from [model/application.mmd](../model/application.mmd):
+Temporarily remove this line from [model/customer-management/crm.mmd](../model/customer-management/crm.mmd):
 
 ```text
 property crm owner "Commercial IT"

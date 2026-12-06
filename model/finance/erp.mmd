@@ -1,0 +1,14 @@
+archimate-model-beta
+  element applicationComponent erp "Enterprise Resource Planning"
+  description erp "Maintains financial accounts and exchanges account references with CRM."
+  property erp owner "Finance IT"
+  property erp domain "Finance"
+  property erp lifecycle "active"
+  property erp critical true
+  property erp annualCost 40000
+  relationship association erp_integration erp -> crm directed label "Exchanges account references"
+  relationship realization erp_realizes_billing erp -> billing_service
+
+  element applicationService billing_service "Billing"
+  description billing_service "Calculates invoice amounts and records receivables."
+  relationship serving billing_supports_invoicing billing_service -> invoice_customer

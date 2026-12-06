@@ -1,0 +1,15 @@
+archimate-model-beta
+  element businessProcess handle_order "Handle order"
+  description handle_order "Accept a customer order, confirm availability and pass it on for invoicing."
+  property handle_order owner "Sales Operations"
+  property handle_order domain "Order Management"
+  relationship realization ordering_realizes_capability handle_order -> order_management
+  relationship realization ordering_realizes_service handle_order -> ordering_service
+  relationship access handling_records_order handle_order -> order access write
+  relationship triggering order_triggers_invoicing handle_order -> invoice_customer
+
+  element businessService ordering_service "Ordering"
+  description ordering_service "Lets customers place and track orders with Northstar."
+
+  element businessObject order "Order"
+  description order "A confirmed customer request for products, with quantities and delivery terms."

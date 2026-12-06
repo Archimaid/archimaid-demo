@@ -1,0 +1,9 @@
+archimate-model-beta
+  element applicationComponent legacy_crm "Legacy customer register"
+  description legacy_crm "A retiring register that still supplies customer imports to CRM."
+  property legacy_crm owner "Commercial IT"
+  property legacy_crm domain "Customer Management"
+  property legacy_crm lifecycle "retiring"
+  property legacy_crm critical false
+  property legacy_crm annualCost 8000
+  relationship association legacy_imports legacy_crm -> crm directed label "Supplies customer imports"

@@ -1,0 +1,19 @@
+archimate-model-beta
+  element applicationComponent crm "Customer Relationship Management"
+  description crm "The authoritative customer application used for onboarding."
+  property crm owner "Commercial IT"
+  property crm domain "Customer Management"
+  property crm lifecycle "active"
+  property crm critical true
+  property crm annualCost 25000
+  relationship assignment crm_performs_function crm -> manage_customer_data
+  relationship association crm_addresses_requirement crm -> single_record label "Addresses"
+
+  element applicationFunction manage_customer_data "Manage customer data"
+  description manage_customer_data "Maintains the authoritative customer identity and contact information."
+  relationship realization function_realizes_records manage_customer_data -> customer_records
+
+  element applicationService customer_records "Customer records"
+  description customer_records "Provides trusted customer details to onboarding and order handling."
+  relationship serving records_support_onboarding customer_records -> onboard_customer
+  relationship serving records_support_ordering customer_records -> handle_order

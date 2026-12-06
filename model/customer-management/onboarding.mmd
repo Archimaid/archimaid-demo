@@ -3,6 +3,8 @@ archimate-model-beta
   description onboard_customer "Verify customer details, establish the account and confirm readiness."
   property onboard_customer owner "Commercial Operations"
   property onboard_customer domain "Customer Management"
+  relationship realization onboarding_realizes_capability onboard_customer -> customer_management
+  relationship realization onboarding_realizes_service onboard_customer -> onboarding_service
 
   element businessService onboarding_service "Customer onboarding"
   description onboarding_service "Enables a new customer to start doing business with Northstar."
