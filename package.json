@@ -17,7 +17,7 @@
     "check": "npm run validate && npm test && npm run build"
   },
   "devDependencies": {
-    "archimaid": "0.3.0",
+    "archimaid": "0.3.1",
     "mermaid": "12.3.0",
     "playwright": "1.65.0"
   }
